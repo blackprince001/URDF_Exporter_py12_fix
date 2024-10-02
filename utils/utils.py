@@ -9,7 +9,7 @@ import adsk, adsk.core, adsk.fusion
 import os.path, re
 from xml.etree import ElementTree
 from xml.dom import minidom
-from shutil import copytree
+from shutil import copytree # this is where we fix the disutils issue
 import fileinput
 import sys
 
@@ -149,7 +149,7 @@ def copy_package(save_dir, package_dir):
     except: pass 
     try: os.mkdir(save_dir + '/urdf')
     except: pass 
-    copytree(package_dir, save_dir, dirs_exist_ok=True)
+    copytree(package_dir, save_dir, dirs_exist_ok=True) # the api for this function has also changed so there is a fix here too.
 
 def update_cmakelists(save_dir, package_name):
     file_name = save_dir + '/CMakeLists.txt'
